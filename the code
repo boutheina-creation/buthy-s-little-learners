@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buthy's Little Learners</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8ed;
+            color: #333;
+        }
+
+        header {
+            background-color: #ffb6c1;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #71436c;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #71436c;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px;
+            background-color: #d8f3dc;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: #386641;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #ff9f68;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #f47c45;
+        }
+
+        .activities {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .activities h2 {
+            margin-bottom: 25px;
+            color: #71436c;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            width: 220px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        .card h3 {
+            margin: 15px 0;
+            color: #71436c;
+        }
+
+        .emoji {
+            font-size: 45px;
+        }
+
+        #result {
+            margin: 25px auto;
+            font-size: 20px;
+            font-weight: bold;
+            color: #386641;
+            text-align: center;
+        }
+
+        footer {
+            background-color: #ffb6c1;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            nav a {
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🌈 Buthy's Little Learners</h1>
+        <p>Learn, Play and Grow!</p>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#activities">Activities</a>
+            <a href="#quiz">Quiz</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Welcome, Little Learners! 🎉</h2>
+        <p>Are you ready for a fun learning adventure?</p>
+        <button onclick="startLearning()">Let's Start!</button>
+    </section>
+
+    <section class="activities" id="activities">
+        <h2>Explore Our Activities 📚</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="emoji">🔤</div>
+                <h3>Learn the Alphabet</h3>
+                <p>Discover letters from A to Z.</p>
+                <button onclick="showAlphabet()">Explore</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🔢</div>
+                <h3>Learn Numbers</h3>
+                <p>Have fun learning numbers!</p>
+                <button onclick="showNumbers()">Explore</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🧩</div>
+                <h3>Fun Quiz</h3>
+                <p>Test what you have learned.</p>
+                <button onclick="startQuiz()">Play Quiz</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="quiz" class="activities">
+        <h2>Let's Test Your Knowledge! ⭐</h2>
+        <div id="result">Choose an activity to begin!</div>
+    </section>
+
+    <footer>
+        <p>© 2026 Buthy's Little Learners | Learn with Happiness 💖</p>
+    </footer>
+
+    <script>
+        function startLearning() {
+            document.getElementById("result").innerHTML =
+                "Wonderful! Let's start learning together! 🎉";
+
+            document.getElementById("activities").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function showAlphabet() {
+            document.getElementById("result").innerHTML =
+                "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 🔤";
+        }
+
+        function showNumbers() {
+            document.getElementById("result").innerHTML =
+                "1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 10️⃣";
+        }
+
+        function startQuiz() {
+            let answer = prompt("What is the first letter of the alphabet?");
+
+            if (answer === null) {
+                return;
+            }
+
+            if (answer.trim().toUpperCase() === "A") {
+                document.getElementById("result").innerHTML =
+                    "🎉 Excellent! Your answer is correct!";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "😊 Good try! The correct answer is A. Try again!";
+            }
+        }
+    </script>
+
+</body>
+</html>
